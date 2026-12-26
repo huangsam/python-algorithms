@@ -8,8 +8,7 @@ The goal of this repository is to help both students and professionals
 brush up on their Computer Science fundamentals. All modules are written
 in Python and the tests are evaluated by `pytest`.
 
-**NOTE:** Please use the latest version of Python 3.x to ensure the code works
-as expected.
+**NOTE:** Requires Python 3.11+ (see `pyproject.toml`).
 
 ## Categories
 
@@ -17,12 +16,13 @@ The following categories are covered:
 
 - Arrays
 - Backtracking
+- Collections
+- Design
 - Dynamic programming
 - Graphs
 - Linked Lists
 - Mathematics
-- Queues
+- Online
 - Sorting
-- Stacks
 - Strings
 - Trees
