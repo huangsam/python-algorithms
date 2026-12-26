@@ -1,36 +1,45 @@
 def permutations(content: str, r: int | None = None):
     rval = r if r is not None else len(content)
-    result = _permutations_wh(content, r=rval)
-    return [p for p in sorted(result)]
-
-
-def _permutations_wh(content: str, r: int):
-    if r == 0:
+    if rval == 0:
         return []
-    if r == 1:
-        return [ch for ch in content]
+
     result = []
-    for ix, head in enumerate(content):
-        remainder = content[:ix] + content[ix + 1 :]
-        for rseq in _permutations_wh(remainder, r - 1):
-            result.append(head + rseq)
-    return result
+    path = []
+    used = set()
+
+    def backtrack():
+        if len(path) == rval:
+            result.append("".join(path))
+            return
+        for ix, char in enumerate(content):
+            if ix in used:
+                continue
+            path.append(char)
+            used.add(ix)
+            backtrack()
+            used.remove(ix)
+            path.pop()
+
+    backtrack()
+    return sorted(result)
 
 
 def combinations(content: str, r: int | None = None):
     rval = r if r is not None else len(content)
-    result = _combinations_wh(content, r=rval)
-    return [c for c in sorted(result)]
-
-
-def _combinations_wh(content: str, r: int):
-    if r == 0:
+    if rval == 0:
         return []
-    if r == 1:
-        return [ch for ch in content]
+
     result = []
-    for ix, head in enumerate(content):
-        tail = content[ix + 1 :]
-        for tseq in _combinations_wh(tail, r - 1):
-            result.append(head + tseq)
-    return result
+    path = []
+
+    def backtrack(start: int):
+        if len(path) == rval:
+            result.append("".join(path))
+            return
+        for ix in range(start, len(content)):
+            path.append(content[ix])
+            backtrack(ix + 1)
+            path.pop()
+
+    backtrack(0)
+    return sorted(result)
