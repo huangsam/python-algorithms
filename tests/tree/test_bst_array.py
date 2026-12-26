@@ -1,6 +1,6 @@
 import pytest
 
-from algorithms.array.bst_array import create_bst_from_array
+from algorithms.tree.bst_array import create_bst_from_array
 from algorithms.tree.inorder import inorder_recursive
 from algorithms.tree.is_bst import is_bst
 

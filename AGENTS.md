@@ -51,13 +51,13 @@ This repository is organized as a collection of "Agents" for solving computation
 
 ### Dynamic Programming & Math
 - climb_steps, edit_dist, egg_drop, knapsack, lcs
-- car_cdr, count_decode, factorial, fibonacci, josephus
+- car_cdr, count_decode, factorial, fibonacci, hanoi, josephus
 
 ### Graph & Search
 - count_islands, floyd_warshall, search, tsp
 
 ### String & Parsing
-- anagram, autocomplete, chainable, hanoi, myers_diff, regex_engine
+- anagram, autocomplete, chainable, myers_diff, regex_engine
 
 ### Online & Specialized
 - nearby_words, print_tree, word_wrap, tf_idf, sorted_squares, closest_palin, longest_subseq_diff
