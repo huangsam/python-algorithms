@@ -2,13 +2,21 @@
 
 [![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/huangsam/python-algorithms/ci.yml)](https://github.com/huangsam/python-algorithms/actions)
 
-Collection of algorithms and data structures.
+Standalone, from-scratch Python implementations of data structures, systems primitives, and classic CS algorithms.
 
-The goal of this repository is to help both students and professionals
-brush up on their Computer Science fundamentals. All modules are written
-in Python and the tests are evaluated by `pytest`.
+Rather than aiming to be a comprehensive algorithm encyclopedia, this repository focuses on clean, `pytest`-verified building blocks (such as diffing, piece tables, bloom filters, consistent hashing, and regex matching) alongside foundational CS exercises.
+
+For platform-specific interview problem solutions (Python & Java) and progress tracking, see [huangsam/leetcode](https://github.com/huangsam/leetcode).
 
 **NOTE:** Requires Python 3.11+ (see `pyproject.toml`).
+
+## Highlights
+
+Some of the more practical building blocks in this repository:
+
+- **Memory & data structures:** `circular_buffer.py`, `piece_table.py`, `bloom_filter.py`, `segment_tree.py`, `trie.py`
+- **Strings & compression:** `myers_diff.py`, `regex_engine.py`, `huffman.py`, `autocomplete.py`
+- **Systems & design:** `consistent_hashing.py`, `elevator.py`
 
 ## Categories
 
