@@ -5,8 +5,8 @@ requires-python = ">=3.11"
 dependencies = [
     "mypy",
     "ruff",
-    "coverage==7.13.1",
-    "pytest==9.0.3",
+    "coverage",
+    "pytest",
 ]
 
 [tool.ruff]
