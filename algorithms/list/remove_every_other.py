@@ -1,7 +1,7 @@
 from algorithms.collections.list import ListNode
 
 
-def remove_every_other(head: ListNode):
+def remove_every_other(head: ListNode) -> None:
     is_other = False
     prev: ListNode | None = None
     cur: ListNode | None = head

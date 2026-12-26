@@ -2,7 +2,7 @@ from collections import deque
 
 
 # https://www.geeksforgeeks.org/check-for-balanced-parentheses-in-an-expression/
-def check_parens(exp: str):
+def check_parens(exp: str) -> bool:
     mapping: dict[str, str] = {")": "(", "}": "{", "]": "["}
     seen: deque[str] = deque()
     for ch in exp:

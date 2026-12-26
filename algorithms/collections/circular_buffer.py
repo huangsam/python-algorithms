@@ -1,3 +1,6 @@
+from typing import Any
+
+
 class CircularBuffer:
     """A fixed-size circular buffer.
 
@@ -12,12 +15,12 @@ class CircularBuffer:
         if capacity <= 0:
             raise ValueError("Capacity must be positive")
         self.capacity = capacity
-        self.buffer = [None] * capacity
+        self.buffer: list[Any] = [None] * capacity
         self.size = 0
         self.head = 0
         self.tail = 0
 
-    def append(self, item):
+    def append(self, item: Any) -> None:
         """Add an item to the end of the buffer, overwriting the oldest if full."""
         self.buffer[self.tail] = item
         if self.size == self.capacity:
@@ -26,7 +29,7 @@ class CircularBuffer:
             self.size += 1
         self.tail = (self.tail + 1) % self.capacity
 
-    def get(self):
+    def get(self) -> Any:
         """Remove and return the oldest item from the buffer."""
         if self.size == 0:
             raise IndexError("Buffer is empty")
@@ -36,14 +39,14 @@ class CircularBuffer:
         self.size -= 1
         return item
 
-    def __len__(self):
+    def __len__(self) -> int:
         return self.size
 
-    def __getitem__(self, index):
+    def __getitem__(self, index: int) -> Any:
         if index < 0 or index >= self.size:
             raise IndexError("Index out of range")
         return self.buffer[(self.head + index) % self.capacity]
 
-    def to_list(self):
+    def to_list(self) -> list[Any]:
         """Return the buffer as a list in order of insertion."""
         return [self[i] for i in range(self.size)]

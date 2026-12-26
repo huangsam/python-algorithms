@@ -1,5 +1,5 @@
 # https://www.geeksforgeeks.org/search-an-element-in-a-sorted-and-pivoted-array/
-def search_one(nums: list[int], target: int):
+def search_one(nums: list[int], target: int) -> bool:
     lo, hi = 0, len(nums) - 1
     while lo <= hi:
         mid = (lo + hi) // 2
@@ -19,7 +19,7 @@ def search_one(nums: list[int], target: int):
 
 
 # https://www.geeksforgeeks.org/find-minimum-element-in-a-sorted-and-rotated-array/
-def search_min(nums: list[int]):
+def search_min(nums: list[int]) -> int:
     lo = 0
     hi = len(nums) - 1
     while lo < hi:

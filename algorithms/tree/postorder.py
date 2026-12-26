@@ -1,7 +1,9 @@
+from typing import Any
+
 from algorithms.collections.tree import TreeNode
 
 
-def postorder_recursive(root: TreeNode | None):
+def postorder_recursive(root: TreeNode | None) -> list[Any]:
     """Performs recursive postorder traversal of a binary tree."""
     if root is None:
         return []
@@ -12,7 +14,7 @@ def postorder_recursive(root: TreeNode | None):
 
 
 # https://www.geeksforgeeks.org/iterative-postorder-traversal/
-def postorder_iterative(root: TreeNode):
+def postorder_iterative(root: TreeNode) -> list[Any]:
     """Performs iterative postorder traversal of a binary tree."""
     stack = [root]
     scanned = []

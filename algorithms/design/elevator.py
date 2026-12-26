@@ -68,7 +68,7 @@ class Elevator:
             # Process if we need to go down to reach any part of this request
             return req_min <= self.current_level
 
-    def _cost(self, target) -> int:
+    def _cost(self, target: int) -> int:
         """Determine cost of moving to target."""
         return abs(target - self.current_level)
 
@@ -86,12 +86,12 @@ class Elevator:
         rl, rr = req
         return bl <= rl <= br and bl <= rr <= br
 
-    def _opposite(self, direction) -> Direction:
+    def _opposite(self, direction: Direction) -> Direction:
         """Simple toggle for direction."""
         return Direction.DOWN if direction == Direction.UP else Direction.UP
 
 
-def main():
+def main() -> None:
     requests = {(4, 8), (7, 4), (6, 3), (8, 9), (1, 2)}
     elevator = Elevator(current_level=5, requests=requests)
     elevator.move()

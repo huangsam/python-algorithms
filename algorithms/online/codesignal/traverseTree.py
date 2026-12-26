@@ -7,7 +7,10 @@
 #     self.right = None
 
 
-def traverseTree(t):
+from typing import Any
+
+
+def traverseTree(t: Any) -> list[Any]:
     to_visit = []
     result = []
     if t is not None:

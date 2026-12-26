@@ -1,7 +1,7 @@
 from copy import deepcopy
 
 
-def rotateImage(a):
+def rotateImage(a: list[list[int]]) -> list[list[int]]:
     a = deepcopy(a)
     a_len = len(a)
     # squares
@@ -20,7 +20,7 @@ def rotateImage(a):
     return a
 
 
-def printImage(a):
+def printImage(a: list[list[int]]) -> None:
     print("---")
     for i in range(len(a)):
         print("|".join(map(str, a[i])))

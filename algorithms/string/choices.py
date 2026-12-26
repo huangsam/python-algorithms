@@ -1,13 +1,13 @@
-def permutations(content: str, r: int | None = None):
+def permutations(content: str, r: int | None = None) -> list[str]:
     rval = r if r is not None else len(content)
     if rval == 0:
         return []
 
-    result = []
-    path = []
-    used = set()
+    result: list[str] = []
+    path: list[str] = []
+    used: set[int] = set()
 
-    def backtrack():
+    def backtrack() -> None:
         if len(path) == rval:
             result.append("".join(path))
             return
@@ -24,15 +24,15 @@ def permutations(content: str, r: int | None = None):
     return sorted(result)
 
 
-def combinations(content: str, r: int | None = None):
+def combinations(content: str, r: int | None = None) -> list[str]:
     rval = r if r is not None else len(content)
     if rval == 0:
         return []
 
-    result = []
-    path = []
+    result: list[str] = []
+    path: list[str] = []
 
-    def backtrack(start: int):
+    def backtrack(start: int) -> None:
         if len(path) == rval:
             result.append("".join(path))
             return

@@ -1,5 +1,5 @@
 # https://algorithms.tutorialhorizon.com/text-justification-problem/
-def word_wrap(words: list[str], length: int):
+def word_wrap(words: list[str], length: int) -> str:
     if len(words) == 0:
         return ""
 

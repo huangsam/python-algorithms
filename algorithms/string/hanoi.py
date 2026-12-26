@@ -1,5 +1,5 @@
 # https://www.geeksforgeeks.org/c-program-for-tower-of-hanoi/
-def hanoi3(n, src="A", dst="C", piv="B"):
+def hanoi3(n: int, src: str = "A", dst: str = "C", piv: str = "B") -> None:
     if n == 0:
         return
     hanoi3(n - 1, src, piv, dst)
@@ -8,7 +8,7 @@ def hanoi3(n, src="A", dst="C", piv="B"):
 
 
 # https://www.geeksforgeeks.org/recursive-tower-hanoi-using-4-pegs-rods/
-def hanoi4(n, src="A", dst="D", piv1="B", piv2="C"):
+def hanoi4(n: int, src: str = "A", dst: str = "D", piv1: str = "B", piv2: str = "C") -> None:
     if n == 0:
         return
     if n == 1:

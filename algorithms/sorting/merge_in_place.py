@@ -1,5 +1,8 @@
+from typing import Any
+
+
 # https://www.geeksforgeeks.org/sorted-merge-one-array/
-def merge_in_place(a, b):
+def merge_in_place(a: list[Any], b: list[Any]) -> list[Any] | None:
     try:
         aind = a.index(None) - 1
     except ValueError:
@@ -14,3 +17,4 @@ def merge_in_place(a, b):
             a[cind] = b[bind]
             bind -= 1
         cind -= 1
+    return None

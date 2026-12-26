@@ -1,12 +1,12 @@
 from algorithms.constants import MAX_INT
 
 
-def is_palin(seq: str):
+def is_palin(seq: str) -> bool:
     return seq[::-1] == seq
 
 
 # https://algorithms.tutorialhorizon.com/dynamic-programming-split-the-string-into-minimum-number-of-palindromes/
-def split_palin(seq: str, cache: dict[str, int]):
+def split_palin(seq: str, cache: dict[str, int]) -> int:
     if seq in cache:
         return cache[seq]
     if is_palin(seq):

@@ -1,7 +1,7 @@
 from algorithms.constants import MAX_INT
 
 
-def egg_drop(n: int, k: int):
+def egg_drop(n: int, k: int) -> int:
     if k < 2 or n == 1:
         return k
     minimum = MAX_INT
@@ -13,7 +13,7 @@ def egg_drop(n: int, k: int):
 
 
 # https://www.geeksforgeeks.org/egg-dropping-puzzle-dp-11/
-def egg_drop_optimal(n: int, k: int):
+def egg_drop_optimal(n: int, k: int) -> int:
     answers = [[0] * (k + 1) for i in range(n + 1)]
     # 1 trial, 1 floor and 0 trials, 0 floors
     for i in range(1, n + 1):

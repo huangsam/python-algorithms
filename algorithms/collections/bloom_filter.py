@@ -9,7 +9,7 @@ class BloomFilter:
         self.num_hashes = num_hashes
         self.bit_vector = [False] * capacity
 
-    def add(self, item: str):
+    def add(self, item: str) -> None:
         """Add an item to the bloom filter."""
         for i in range(self.num_hashes):
             hash_index = self._hash(item, i)

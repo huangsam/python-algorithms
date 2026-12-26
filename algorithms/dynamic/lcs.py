@@ -1,8 +1,8 @@
-def lcs_rec(astr: str, bstr: str):
+def lcs_rec(astr: str, bstr: str) -> int:
     return _lcs_wh(astr, len(astr) - 1, bstr, len(bstr) - 1)
 
 
-def _lcs_wh(astr: str, aind: int, bstr: str, bind: int):
+def _lcs_wh(astr: str, aind: int, bstr: str, bind: int) -> int:
     if aind < 0 or bind < 0:
         return 0
 
@@ -16,7 +16,7 @@ def _lcs_wh(astr: str, aind: int, bstr: str, bind: int):
 
 
 # https://algorithms.tutorialhorizon.com//dynamic-programming-longest-common-subsequence/
-def lcs_dp(astr: str, bstr: str):
+def lcs_dp(astr: str, bstr: str) -> int:
     alen, blen = len(astr), len(bstr)
     matches = [[0] * (blen + 1) for _ in range(alen + 1)]
     for i in range(1, alen + 1):

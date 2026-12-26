@@ -3,7 +3,7 @@ from collections import deque
 from algorithms.constants import MAX_INT
 
 
-def stack_machine(operation: str):
+def stack_machine(operation: str) -> int:
     st: deque[int] = deque()
     try:
         for ch in operation:

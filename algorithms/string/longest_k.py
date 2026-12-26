@@ -1,4 +1,4 @@
-def longest_k_distinct(s, k):
+def longest_k_distinct(s: str, k: int) -> str:
     if len(s) == 0:
         return ""
     if _is_valid(s, k) is True:
@@ -8,12 +8,12 @@ def longest_k_distinct(s, k):
     return left if len(left) > len(right) else right
 
 
-def _is_valid(s, k):
+def _is_valid(s: str, k: int) -> bool:
     return len(set(s)) == k
 
 
 # https://www.geeksforgeeks.org/find-the-longest-substring-with-k-unique-characters-in-a-given-string/
-def longest_k_distinct_optimal(s, k):
+def longest_k_distinct_optimal(s: str, k: int) -> str:
     counts = {}
     unique = 0
     for val in s:
@@ -44,5 +44,5 @@ def longest_k_distinct_optimal(s, k):
     return s[result_start : (result_start + result_size)]
 
 
-def _is_valid_optimal(counts, k):
+def _is_valid_optimal(counts: dict[str, int], k: int) -> bool:
     return len(counts) <= k

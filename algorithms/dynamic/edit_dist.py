@@ -1,8 +1,8 @@
-def edit_dist_rec(s1: str, s2: str):
+def edit_dist_rec(s1: str, s2: str) -> int:
     return _edit_dist_wh(s1, len(s1), s2, len(s2))
 
 
-def _edit_dist_wh(s1: str, i1: int, s2: str, i2: int):
+def _edit_dist_wh(s1: str, i1: int, s2: str, i2: int) -> int:
     if i1 == 0:
         return i2
     if i2 == 0:
@@ -17,7 +17,7 @@ def _edit_dist_wh(s1: str, i1: int, s2: str, i2: int):
 
 
 # https://algorithms.tutorialhorizon.com//dynamic-programming-edit-distance-problem/
-def edit_dist_dp(s1: str, s2: str):
+def edit_dist_dp(s1: str, s2: str) -> int:
     l1, l2 = len(s1), len(s2)
     dist = [[0] * (l2 + 1) for _ in range(l1 + 1)]
     for i in range(l2 + 1):

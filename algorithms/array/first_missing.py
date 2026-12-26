@@ -1,4 +1,4 @@
-def first_missing(arr: list[int]):
+def first_missing(arr: list[int]) -> int:
     mapping = {1: False}
 
     # Assume val + 1 is False if unset
@@ -23,7 +23,7 @@ def first_missing(arr: list[int]):
 
 
 # https://www.geeksforgeeks.org/find-the-smallest-positive-number-missing-from-an-unsorted-array/
-def first_missing_optimal(arr: list[int]):
+def first_missing_optimal(arr: list[int]) -> int:
     # Ignore zeros and negatives
     for i, val in enumerate(arr):
         if val < 0:

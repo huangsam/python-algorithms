@@ -7,18 +7,21 @@
 #     self.right = None
 
 
-def leafSumFound(t, s, prev_val):
+from typing import Any
+
+
+def leafSumFound(t: Any, s: int, prev_val: int) -> bool:
     if t is None:
         return False
     cur_val = t.value + prev_val
     if t.left is None and t.right is None:
-        return cur_val == s
+        return bool(cur_val == s)
     left_found = leafSumFound(t.left, s, cur_val)
     right_found = leafSumFound(t.right, s, cur_val)
     return left_found or right_found
 
 
-def hasPathWithGivenSum(t, s):
+def hasPathWithGivenSum(t: Any, s: int) -> bool:
     if t is None and s == 0:
         return True
     return leafSumFound(t, s, 0)

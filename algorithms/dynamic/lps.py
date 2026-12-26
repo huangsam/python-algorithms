@@ -1,5 +1,5 @@
 # https://www.geeksforgeeks.org/longest-palindromic-subsequence-dp-12/
-def lps_dp(seq: str):
+def lps_dp(seq: str) -> int:
     n = len(seq)
     length = [[0] * n for _ in range(n)]
 

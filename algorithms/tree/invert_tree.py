@@ -1,7 +1,7 @@
 from algorithms.collections.tree import TreeNode
 
 
-def invert_tree(root: TreeNode | None):
+def invert_tree(root: TreeNode | None) -> None:
     if not root:
         return
     invert_tree(root.left)

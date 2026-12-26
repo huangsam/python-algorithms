@@ -1,4 +1,4 @@
-def comeOnDown(maxPrice, bids):
+def comeOnDown(maxPrice: int, bids: list[int]) -> int:
     bids.append(maxPrice)
     bids.sort()
     maxInterval = 0

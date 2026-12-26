@@ -13,7 +13,7 @@ def next_node(node: TreeNode) -> NextNode:
     return cast(NextNode, node)
 
 
-def connect_nodes_double(root: NextNode):
+def connect_nodes_double(root: NextNode) -> None:
     cur_nodes: list[NextNode] = [root]
     next_nodes: list[NextNode] = []
     while len(cur_nodes) > 0 or len(next_nodes) > 0:
@@ -30,7 +30,7 @@ def connect_nodes_double(root: NextNode):
 
 
 # https://www.geeksforgeeks.org/connect-nodes-level-level-order-traversal/
-def connect_nodes_single(root: NextNode):
+def connect_nodes_single(root: NextNode) -> None:
     queue: list[NextNode | None] = [root, None]
     while len(queue) > 0:
         n = queue.pop(0)

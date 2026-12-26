@@ -2,7 +2,7 @@ from algorithms.collections.list import ListNode, list_size
 
 
 # https://www.geeksforgeeks.org/sum-of-two-linked-lists/
-def sum_lists(l1: ListNode, l2: ListNode):
+def sum_lists(l1: ListNode, l2: ListNode) -> ListNode | None:
     l1_len = list_size(l1)
     l2_len = list_size(l2)
 

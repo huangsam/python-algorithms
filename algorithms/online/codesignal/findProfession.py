@@ -1,4 +1,4 @@
-def findProfession(level, pos):
+def findProfession(level: int, pos: int) -> str:
     bstream = bin(pos - 1)[2:]
     ones = 0
     for bit in bstream:

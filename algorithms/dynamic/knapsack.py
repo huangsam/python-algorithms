@@ -3,11 +3,11 @@ ItemList = list[Item]
 ItemCache = dict[Item, int]
 
 
-def knapsack_binary_rec(weight: int, items: ItemList):
+def knapsack_binary_rec(weight: int, items: ItemList) -> int:
     return _knapsack_binary_wh(weight, items, len(items), set(), {})
 
 
-def _knapsack_binary_wh(weight: int, items: ItemList, n: int, picked: set, cache: ItemCache):
+def _knapsack_binary_wh(weight: int, items: ItemList, n: int, picked: set[int], cache: ItemCache) -> int:
     result = 0
     if n == 0 or weight == 0:
         return 0
@@ -31,7 +31,7 @@ def _knapsack_binary_wh(weight: int, items: ItemList, n: int, picked: set, cache
 
 
 # https://www.geeksforgeeks.org/0-1-knapsack-problem-dp-10/
-def knapsack_binary_dp(weight: int, items: ItemList):
+def knapsack_binary_dp(weight: int, items: ItemList) -> int:
     N = len(items) + 1
     W = weight + 1
     value = [[0] * W for _ in range(N)]
@@ -48,7 +48,7 @@ def knapsack_binary_dp(weight: int, items: ItemList):
 
 
 # https://www.geeksforgeeks.org/unbounded-knapsack-repetition-items-allowed/
-def knapsack_infinite(weight: int, items: ItemList):
+def knapsack_infinite(weight: int, items: ItemList) -> int:
     value = [0] * (weight + 1)
     for i in range(1, weight + 1):
         for iw, iv in items:

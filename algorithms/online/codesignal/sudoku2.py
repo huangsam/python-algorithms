@@ -1,4 +1,4 @@
-def sudoku2(grid):
+def sudoku2(grid: list[list[str]]) -> bool:
     for i in range(9):
         if rowValid(grid, i) is False:
             return False
@@ -11,7 +11,7 @@ def sudoku2(grid):
     return True
 
 
-def rowValid(grid, row):
+def rowValid(grid: list[list[str]], row: int) -> bool:
     seen = set()
     for i in range(9):
         val = grid[row][i]
@@ -22,7 +22,7 @@ def rowValid(grid, row):
     return True
 
 
-def columnValid(grid, column):
+def columnValid(grid: list[list[str]], column: int) -> bool:
     seen = set()
     for i in range(9):
         val = grid[i][column]
@@ -33,7 +33,7 @@ def columnValid(grid, column):
     return True
 
 
-def gridValid(grid, row, col):
+def gridValid(grid: list[list[str]], row: int, col: int) -> bool:
     seen = set()
     for i in range(3 * row, 3 * (row + 1)):
         for j in range(3 * col, 3 * (col + 1)):

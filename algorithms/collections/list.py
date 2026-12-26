@@ -14,11 +14,11 @@ class ListNode:
         self.next_node: ListNode | None = None
         self.prev_node: ListNode | None = None
 
-    def __lt__(self, other):
-        return self.value < other.value
+    def __lt__(self, other: "ListNode") -> bool:
+        return bool(self.value < other.value)
 
 
-def list_size(lst: ListNode):
+def list_size(lst: ListNode) -> int:
     """Get size of list node."""
     size = 1
     while lst.next_node:

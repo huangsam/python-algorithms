@@ -6,7 +6,7 @@ class Piece:
         self.start = start  # Starting index in the buffer
         self.length = length  # Length of the text segment
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f"Piece(index={self.buffer_index}, start={self.start}, len={self.length})"
 
 
@@ -19,7 +19,7 @@ class PieceTable:
         # List of pieces representing the current text composition
         self.pieces = [Piece(0, 0, len(original_text))] if original_text else []
 
-    def insert(self, position: int, text: str):
+    def insert(self, position: int, text: str) -> None:
         """Insert text at the specified position."""
         if not text:
             return
@@ -53,7 +53,7 @@ class PieceTable:
             self.pieces.insert(piece_index + 1, new_piece)
             self.pieces.insert(piece_index + 2, right_piece)
 
-    def delete(self, position: int, length: int):
+    def delete(self, position: int, length: int) -> None:
         """Delete text of specified length at the specified position."""
         if length <= 0:
             return

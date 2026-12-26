@@ -2,11 +2,11 @@ import math
 
 
 # https://www.youtube.com/watch?v=2uxXPzm-7FY
-def tf_idf(docs, target, subject):
+def tf_idf(docs: dict[str, list[str]], target: str, subject: str) -> float:
     n_docs = len(docs)
-    tf = {}
-    idf = {}
-    term_dc = {}
+    tf: dict[str, dict[str, int]] = {}
+    idf: dict[str, float] = {}
+    term_dc: dict[str, int] = {}
 
     # Step 1: Build term frequency
     for ix, doc in docs.items():
@@ -30,7 +30,7 @@ def tf_idf(docs, target, subject):
     return tf[target].get(subject, 0) * idf.get(subject, 0.0)
 
 
-def main():
+def main() -> None:
     docs = {
         "Hello": [
             "Lorem ipsum",

@@ -13,14 +13,14 @@ class ConsistentHashing:
             for node in nodes:
                 self.add_node(node)
 
-    def add_node(self, node: str):
+    def add_node(self, node: str) -> None:
         """Add a node to the ring with its virtual nodes."""
         for i in range(self.virtual_nodes_count):
             node_hash = self._hash(f"{node}:{i}")
             self.node_map[node_hash] = node
             bisect.insort(self.ring, node_hash)
 
-    def remove_node(self, node: str):
+    def remove_node(self, node: str) -> None:
         """Remove a node and all its virtual nodes from the ring."""
         for i in range(self.virtual_nodes_count):
             node_hash = self._hash(f"{node}:{i}")
@@ -43,7 +43,7 @@ class ConsistentHashing:
         return int(hashlib.md5(key.encode()).hexdigest(), 16)
 
 
-def main():
+def main() -> None:
     nodes = ["Node-A", "Node-B", "Node-C"]
     ch = ConsistentHashing(nodes)
 

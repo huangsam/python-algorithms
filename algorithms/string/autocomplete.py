@@ -2,7 +2,7 @@ from algorithms.collections.trie import Trie
 
 
 # https://www.geeksforgeeks.org/auto-complete-feature-using-trie/
-def autocomplete(s: str, queries: list[str]):
+def autocomplete(s: str, queries: list[str]) -> list[str]:
     trie = Trie()
     for query in queries:
         trie.insert(query)
@@ -16,5 +16,6 @@ def autocomplete(s: str, queries: list[str]):
         if cur_node.is_complete is True:
             result.append(cur_str)
         for child in cur_node.children.values():
-            to_visit.append((child, cur_str + child.value))
+            if child.value is not None:
+                to_visit.append((child, cur_str + child.value))
     return result

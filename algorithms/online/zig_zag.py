@@ -1,11 +1,11 @@
-def zig_zag(content, k):
+def zig_zag(content: str, k: int) -> list[list[str]]:
     """Driver function for zig-zag."""
     frame = [[" "] * len(content) for _ in range(k)]
     _zig_zag_wh(content, frame, 0, 0, direction="down")
     return frame
 
 
-def _zig_zag_wh(content, frame, x, y, direction="down"):
+def _zig_zag_wh(content: str, frame: list[list[str]], x: int, y: int, direction: str = "down") -> None:
     """Helper function for zig zag."""
     xn, yn = len(frame[0]), len(frame)
 
@@ -28,12 +28,12 @@ def _zig_zag_wh(content, frame, x, y, direction="down"):
         _zig_zag_wh(content, frame, x - 1, y + 1, direction="down")
 
 
-def print_frame(frame):
+def print_frame(frame: list[list[str]]) -> None:
     for row in frame:
         print(" ".join(row))
 
 
-def main():
+def main() -> None:
     sentence = "thisisazigzag"
     print_frame(zig_zag(sentence, 8))
     print("\n===\n")

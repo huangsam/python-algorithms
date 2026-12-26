@@ -1,12 +1,15 @@
+from typing import Any
+
+
 # https://en.wikipedia.org/wiki/Quicksort
-def sort(arr, iterative=True):
+def sort(arr: list[Any], iterative: bool = True) -> None:
     if iterative is True:
         quicksort_iterative(arr, 0, len(arr) - 1)
     else:
         quicksort_recursive(arr, 0, len(arr) - 1)
 
 
-def _partition_lomuto(arr, lo, hi):
+def _partition_lomuto(arr: list[Any], lo: int, hi: int) -> int:
     i = lo
     pivot = arr[hi]
     for j in range(lo, hi):
@@ -17,7 +20,7 @@ def _partition_lomuto(arr, lo, hi):
     return i
 
 
-def quicksort_iterative(arr, lo, hi):
+def quicksort_iterative(arr: list[Any], lo: int, hi: int) -> None:
     stack = [(lo, hi)]
     while len(stack) > 0:
         lo, hi = stack.pop()
@@ -27,7 +30,7 @@ def quicksort_iterative(arr, lo, hi):
             stack.append((p + 1, hi))
 
 
-def quicksort_recursive(arr, lo, hi):
+def quicksort_recursive(arr: list[Any], lo: int, hi: int) -> None:
     if lo < hi:
         p = _partition_lomuto(arr, lo, hi)
         quicksort_recursive(arr, lo, p - 1)

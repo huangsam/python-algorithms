@@ -3,7 +3,7 @@ import heapq
 from algorithms.collections.tree import TreeNode
 
 
-def populate(root, mapping, pattern):
+def populate(root: TreeNode | None, mapping: dict[str, str], pattern: str) -> None:
     if root is None:
         return
     if root.left is None and root.right is None:
@@ -14,9 +14,9 @@ def populate(root, mapping, pattern):
 
 # https://www.techiedelight.com/huffman-coding/
 # https://www.geeksforgeeks.org/huffman-coding-greedy-algo-3/
-def huffman(frequencies):
-    result = {}
-    least_queue = []
+def huffman(frequencies: dict[str, int]) -> dict[str, str]:
+    result: dict[str, str] = {}
+    least_queue: list[tuple[int, TreeNode]] = []
     for ch, freq in frequencies.items():
         heapq.heappush(least_queue, (freq, TreeNode(ch)))
     while len(least_queue) > 1:

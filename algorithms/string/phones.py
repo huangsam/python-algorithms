@@ -1,4 +1,4 @@
-def get_phone_key(n: int, p: int):
+def get_phone_key(n: int, p: int) -> str:
     answers = {
         2: {1: "a", 2: "b", 3: "c"},
         3: {1: "d", 2: "e", 3: "f"},
@@ -12,7 +12,7 @@ def get_phone_key(n: int, p: int):
     return answers[n][p]
 
 
-def get_phone_words_rec(phone: str, n: int = 0):
+def get_phone_words_rec(phone: str, n: int = 0) -> list[str]:
     if not phone:
         raise ValueError("invalid phone number")
     if n > len(phone) - 1:
@@ -27,7 +27,7 @@ def get_phone_words_rec(phone: str, n: int = 0):
     return result
 
 
-def get_phone_words_stk(phone: str, n: int = 0):
+def get_phone_words_stk(phone: str, n: int = 0) -> list[str]:
     if not phone:
         raise ValueError("invalid phone number")
     digit = int(phone[n])

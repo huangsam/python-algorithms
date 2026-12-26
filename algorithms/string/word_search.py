@@ -1,4 +1,4 @@
-def naive(content: str, pattern: str):
+def naive(content: str, pattern: str) -> int:
     p_len = len(pattern)
     c_len = len(content)
     if p_len == 0:
@@ -13,5 +13,5 @@ def naive(content: str, pattern: str):
 
 # TODO: Complete this algorithm
 # https://www.geeksforgeeks.org/kmp-algorithm-for-pattern-searching/
-def kmp(content: str, pattern: str):
+def kmp(content: str, pattern: str) -> None:
     pass

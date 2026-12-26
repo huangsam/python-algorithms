@@ -1,5 +1,5 @@
 # https://algorithms.tutorialhorizon.com/dynamic-programming-longest-increasing-subsequence/
-def lis(arr: list[int]):
+def lis(arr: list[int]) -> int:
     longest = [1] * len(arr)
     for i in range(1, len(arr)):
         for j in range(i):

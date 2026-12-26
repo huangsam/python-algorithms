@@ -7,13 +7,16 @@
 #     self.right = None
 
 
-def isTreeSymmetric(t):
+from typing import Any
+
+
+def isTreeSymmetric(t: Any) -> bool:
     if t is None:
         return True
     return isMirror(t.left, t.right)
 
 
-def isMirror(left, right):
+def isMirror(left: Any, right: Any) -> bool:
     if left is None and right is None:
         return True
     if left and right and left.value == right.value:

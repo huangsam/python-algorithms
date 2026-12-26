@@ -2,7 +2,7 @@ from algorithms.collections.list import ListNode
 
 
 # https://www.geeksforgeeks.org/circular-linked-list/
-def has_cycle(head: ListNode):
+def has_cycle(head: ListNode) -> bool:
     slow: ListNode | None = head
     fast: ListNode | None = head
     while slow and fast and fast.next_node:

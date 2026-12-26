@@ -6,9 +6,9 @@ class TrieNode:
     strings with common prefixes, reducing space for shared prefixes.
     """
 
-    def __init__(self, value=None):
-        self.value = value
-        self.children = {}
+    def __init__(self, value: str | None = None) -> None:
+        self.value: str | None = value
+        self.children: dict[str, TrieNode] = {}
         self.is_complete = False
         self.ref_count = 0
 
@@ -22,10 +22,10 @@ class Trie:
     supports reference counting for optimization in scenarios with repeated strings.
     """
 
-    def __init__(self):
+    def __init__(self) -> None:
         self.node = TrieNode()
 
-    def insert(self, key: str):
+    def insert(self, key: str) -> None:
         """Inserts a key into the trie."""
         node = self.node
         for letter in key:

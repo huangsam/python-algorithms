@@ -1,5 +1,8 @@
+from typing import Any
+
+
 # https://en.wikipedia.org/wiki/Insertion_sort
-def sort(arr):
+def sort(arr: list[Any]) -> None:
     alen = len(arr)
     for i in range(1, alen):
         item = arr[i]

@@ -15,6 +15,11 @@ line-length = 160
 [tool.ruff.lint]
 select = ["E", "F", "UP", "B", "I"]
 
+[tool.mypy]
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+
 [tool.pytest.ini_options]
 addopts = "-q"
 markers = [

@@ -1,7 +1,7 @@
 from algorithms.collections.tree import TreeNode
 
 
-def count_complete(root: TreeNode | None):
+def count_complete(root: TreeNode | None) -> int:
     if root is None:
         return 0
     left_c = _count_left(root)
@@ -11,7 +11,7 @@ def count_complete(root: TreeNode | None):
     return 1 + count_complete(root.left) + count_complete(root.right)
 
 
-def _count_left(node: TreeNode):
+def _count_left(node: TreeNode) -> int:
     height = 1
     while node.left:
         node = node.left
@@ -19,7 +19,7 @@ def _count_left(node: TreeNode):
     return height
 
 
-def _count_right(node: TreeNode):
+def _count_right(node: TreeNode) -> int:
     height = 1
     while node.right:
         node = node.right

@@ -35,7 +35,7 @@ _THOUSANDS = ["thousand", "million", "billion"]
 
 
 # https://www.geeksforgeeks.org/convert-number-to-words/
-def num_to_word(n):
+def num_to_word(n: int) -> str:
     # Handle bad inputs
     if n <= -1:
         raise ValueError("integer cannot be negative")
@@ -58,7 +58,7 @@ def num_to_word(n):
         else:
             return f"{prefix} hundred {num_to_word(n % 100)}"
 
-    word_list = deque()
+    word_list: deque[str] = deque()
 
     # Handle first digit group
     if n % 1000 > 0:

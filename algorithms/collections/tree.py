@@ -14,16 +14,16 @@ class TreeNode:
         self.left: TreeNode | None = None
         self.right: TreeNode | None = None
 
-    def __lt__(self, other):
+    def __lt__(self, other: "TreeNode") -> bool:
         """Compares nodes by value."""
-        return self.value < other.value
+        return bool(self.value < other.value)
 
-    def insert_left(self, value):
+    def insert_left(self, value: Any) -> "TreeNode":
         """Inserts a left child with the given value."""
         self.left = TreeNode(value)
         return self.left
 
-    def insert_right(self, value):
+    def insert_right(self, value: Any) -> "TreeNode":
         """Inserts a right child with the given value."""
         self.right = TreeNode(value)
         return self.right

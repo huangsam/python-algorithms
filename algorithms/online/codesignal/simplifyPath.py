@@ -1,6 +1,6 @@
-def simplifyPath(path):
+def simplifyPath(path: str) -> str:
     tokens = path.split("/")
-    simple = []
+    simple: list[str] = []
     for token in tokens:
         if token == "." or len(token) == 0:
             continue

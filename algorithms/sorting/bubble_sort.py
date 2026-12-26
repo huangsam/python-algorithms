@@ -1,5 +1,8 @@
+from typing import Any
+
+
 # https://en.wikipedia.org/wiki/Bubble_sort
-def sort(arr):
+def sort(arr: list[Any]) -> None:
     """Sorts the array in place using bubble sort."""
     alen = len(arr)
     while True:

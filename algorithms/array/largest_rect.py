@@ -2,7 +2,7 @@ from collections import deque
 
 
 # http://www.cnblogs.com/zuoyuan/p/3783993.html
-def largest_rect(histo: list[int]):
+def largest_rect(histo: list[int]) -> int:
     """Determine largest rectangle in a histogram.
 
     Args:

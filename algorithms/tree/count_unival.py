@@ -1,13 +1,13 @@
 from algorithms.collections.tree import TreeNode
 
 
-def count_unival(root: TreeNode):
+def count_unival(root: TreeNode) -> int:
     _, count = _count_unival_work(root)
     return count
 
 
 # https://www.geeksforgeeks.org/find-count-of-singly-subtrees/
-def _count_unival_work(root: TreeNode | None):
+def _count_unival_work(root: TreeNode | None) -> tuple[bool, int]:
     if root is None:
         return (True, 0)
     elif root.left is None and root.right is None:

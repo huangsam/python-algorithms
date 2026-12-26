@@ -26,7 +26,7 @@ def myers_diff(source: list | str, destination: list | str) -> list[tuple[str, A
     return []
 
 
-def _backtrack(src_len, dst_len, trace, source, destination):
+def _backtrack(src_len: int, dst_len: int, trace: list[dict[int, int]], source: list[Any] | str, destination: list[Any] | str) -> list[tuple[str, Any]]:
     """Backtrack through the trace to construct the edit script."""
     x, y = src_len, dst_len
     script = []

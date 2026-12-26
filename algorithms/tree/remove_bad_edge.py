@@ -8,7 +8,7 @@ class Direction(Enum):
     RIGHT = auto()
 
 
-def remove_bad_edge(root: TreeNode):
+def remove_bad_edge(root: TreeNode) -> None:
     seen: set = set()
     cur: TreeNode | None = root
     par: TreeNode | None = None
@@ -20,8 +20,8 @@ def _remove_bad_edge_work(
     cur: TreeNode | None,
     par: TreeNode | None,
     direction: Direction | None,
-    seen: set,
-):
+    seen: set[int],
+) -> None:
     if cur is None:
         return
 

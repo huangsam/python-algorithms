@@ -1,4 +1,4 @@
-def check_anagram(s1: str, s2: str):
+def check_anagram(s1: str, s2: str) -> bool:
     if len(s1) != len(s2):
         return False
     cmap: dict[str, int] = {}

@@ -1,4 +1,4 @@
-def mazeEscape(w, h, impassable):
+def mazeEscape(w: int, h: int, impassable: list[int]) -> int:
     # build
     maze = [[0 for i in range(w)] for j in range(h)]
     for i in range(0, len(impassable), 2):

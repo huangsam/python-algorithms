@@ -31,7 +31,7 @@ XXXXXXXXX
 """
 
 
-def print_line(length, index, is_hallow):
+def print_line(length: int, index: int, is_hallow: bool) -> None:
     """Print single line of Christmas tree.
 
     Args:
@@ -55,7 +55,7 @@ def print_line(length, index, is_hallow):
     print(result)
 
 
-def print_tree(height, is_hallow):
+def print_tree(height: int, is_hallow: bool) -> None:
     """Print Christmas tree of given height.
 
     Args:
@@ -68,7 +68,7 @@ def print_tree(height, is_hallow):
     print_line(length, 0, is_hallow)
 
 
-def main():
+def main() -> None:
     print("Hallow\n===")
     print_tree(10, True)
     print("\nNot hallow\n===")

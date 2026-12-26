@@ -1,4 +1,4 @@
-def fibonacci_recursive(n: int):
+def fibonacci_recursive(n: int) -> int:
     if n == 0:
         return 0
     elif n == 1:
@@ -6,7 +6,7 @@ def fibonacci_recursive(n: int):
     return fibonacci_recursive(n - 1) + fibonacci_recursive(n - 2)
 
 
-def fibonacci_iterative(n: int):
+def fibonacci_iterative(n: int) -> int:
     if n == 0:
         return 0
     elif n == 1:
@@ -18,7 +18,7 @@ def fibonacci_iterative(n: int):
     return result
 
 
-def fibonacci_stack(n: int):
+def fibonacci_stack(n: int) -> int:
     if n == 0:
         return 0
     elif n == 1:
@@ -34,7 +34,7 @@ def fibonacci_stack(n: int):
     return stack.pop()
 
 
-def fibonacci_dp_bottom(n: int):
+def fibonacci_dp_bottom(n: int) -> int:
     mem = [0] * max(2, n + 1)
     mem[1] = 1
     if n < 2:
@@ -44,11 +44,11 @@ def fibonacci_dp_bottom(n: int):
     return mem[n]
 
 
-def fibonacci_dp_top(n: int):
+def fibonacci_dp_top(n: int) -> int:
     return _fibonacci_dp_top_work(n, {0: 0, 1: 1})
 
 
-def _fibonacci_dp_top_work(n: int, mem: dict[int, int]):
+def _fibonacci_dp_top_work(n: int, mem: dict[int, int]) -> int:
     if n in mem:
         return mem[n]
     mem[n] = _fibonacci_dp_top_work(n - 1, mem) + _fibonacci_dp_top_work(n - 2, mem)

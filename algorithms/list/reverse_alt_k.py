@@ -2,7 +2,7 @@ from algorithms.collections.list import ListNode
 
 
 # https://www.geeksforgeeks.org/reverse-alternate-k-nodes-in-a-singly-linked-list/
-def reverse_alt_k(head: ListNode | None, k: int):
+def reverse_alt_k(head: ListNode | None, k: int) -> ListNode | None:
     if head is None or head.next_node is None:
         return head
 

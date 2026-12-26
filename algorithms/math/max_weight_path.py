@@ -1,4 +1,4 @@
-def max_weight_path(triangle: list[list[int]]):
+def max_weight_path(triangle: list[list[int]]) -> int:
     height = len(triangle)
     prev_val = None
     for i in range(height - 1, 0, -1):

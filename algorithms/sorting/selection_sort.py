@@ -1,5 +1,8 @@
+from typing import Any
+
+
 # https://en.wikipedia.org/wiki/Selection_sort
-def sort(arr):
+def sort(arr: list[Any]) -> None:
     alen = len(arr)
     for sort_index in range(0, alen):
         min_index = sort_index

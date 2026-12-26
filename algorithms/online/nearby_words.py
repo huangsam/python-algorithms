@@ -1,4 +1,4 @@
-def get_nearby_chars(char):
+def get_nearby_chars(char: str) -> set[str]:
     consonants = {"c", "b", "h", "k", "t", "r"}
     vowels = {"a", "e", "o", "i", "u"}
     if char in consonants:
@@ -8,7 +8,7 @@ def get_nearby_chars(char):
     return set()
 
 
-def is_word(word):
+def is_word(word: str) -> bool:
     valid_words = {
         "cat",
         "hat",
@@ -28,7 +28,7 @@ def is_word(word):
     return False
 
 
-def nearby_permutations(word, index):
+def nearby_permutations(word: str, index: int) -> set[str]:
     if index > len(word) - 1:
         return {""}
 
@@ -42,8 +42,8 @@ def nearby_permutations(word, index):
     return permutations
 
 
-def nearby_words(word):
-    result = set()
+def nearby_words(word: str) -> set[str]:
+    result: set[str] = set()
     if len(word) == 0:
         return result
     possible_words = nearby_permutations(word, 0)
@@ -53,7 +53,7 @@ def nearby_words(word):
     return result
 
 
-def main():
+def main() -> None:
     not_sures = ["ki", "kat"]
     for not_sure in not_sures:
         print(f"Possible words for {not_sure}:")

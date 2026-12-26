@@ -1,7 +1,9 @@
+from typing import Any
+
 from algorithms.collections.tree import TreeNode
 
 
-def preorder_recursive(root: TreeNode | None):
+def preorder_recursive(root: TreeNode | None) -> list[Any]:
     if root is None:
         return []
     result = [root.value]
@@ -11,7 +13,7 @@ def preorder_recursive(root: TreeNode | None):
 
 
 # https://www.geeksforgeeks.org/iterative-preorder-traversal/
-def preorder_iterative(root: TreeNode):
+def preorder_iterative(root: TreeNode) -> list[Any]:
     visited = []
     s = [root]
     while len(s) > 0:

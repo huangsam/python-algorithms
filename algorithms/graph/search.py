@@ -1,9 +1,10 @@
 from collections import deque
+from typing import Any
 
 from algorithms.collections.graph import Graph
 
 
-def bfs(graph: Graph, root):
+def bfs(graph: Graph, root: Any) -> list[Any]:
     dq = deque([root])
     visited = set()
     scanned = []
@@ -19,7 +20,7 @@ def bfs(graph: Graph, root):
     return scanned
 
 
-def dfs(graph: Graph, root):
+def dfs(graph: Graph, root: Any) -> list[Any]:
     dq = deque([root])
     visited = set()
     scanned = []

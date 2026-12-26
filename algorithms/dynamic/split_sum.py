@@ -4,11 +4,11 @@ IndexCache = dict[tuple[int, int, int], int]
 
 
 # https://www.geeksforgeeks.org/painters-partition-problem/
-def split_sum(arr: list[int], k: int):
+def split_sum(arr: list[int], k: int) -> int:
     return _split_sum_wh(arr, k, 0, len(arr), {})
 
 
-def _split_sum_wh(arr: list[int], k: int, left: int, right: int, cache: IndexCache):
+def _split_sum_wh(arr: list[int], k: int, left: int, right: int, cache: IndexCache) -> int:
     if (k, left, right) in cache:
         return cache[(k, left, right)]
     if k == 1:

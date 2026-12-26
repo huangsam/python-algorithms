@@ -1,5 +1,5 @@
 # https://algorithms.tutorialhorizon.com/dynamic-programming-minimum-coin-change-problem/
-def min_coins(coins: list[int], amt: int):
+def min_coins(coins: list[int], amt: int) -> int:
     count = [0] * (amt + 1)
     for i in range(1, amt + 1):
         min_count = 3**32 - 1
