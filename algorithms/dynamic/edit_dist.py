@@ -1,19 +1,18 @@
 def edit_dist_rec(s1: str, s2: str) -> int:
-    return _edit_dist_wh(s1, len(s1), s2, len(s2))
+    def helper(i1: int, i2: int) -> int:
+        if i1 == 0:
+            return i2
+        if i2 == 0:
+            return i1
+        if s1[i1 - 1] == s2[i2 - 1]:
+            return helper(i1 - 1, i2 - 1)
+        return 1 + min(
+            helper(i1 - 1, i2),
+            helper(i1, i2 - 1),
+            helper(i1 - 1, i2 - 1),
+        )
 
-
-def _edit_dist_wh(s1: str, i1: int, s2: str, i2: int) -> int:
-    if i1 == 0:
-        return i2
-    if i2 == 0:
-        return i1
-    if s1[i1 - 1] == s2[i2 - 1]:
-        return _edit_dist_wh(s1, i1 - 1, s2, i2 - 1)
-    return 1 + min(
-        _edit_dist_wh(s1, i1 - 1, s2, i2),
-        _edit_dist_wh(s1, i1, s2, i2 - 1),
-        _edit_dist_wh(s1, i1 - 1, s2, i2 - 1),
-    )
+    return helper(len(s1), len(s2))
 
 
 # https://algorithms.tutorialhorizon.com//dynamic-programming-edit-distance-problem/

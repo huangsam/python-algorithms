@@ -4,30 +4,32 @@ ItemCache = dict[Item, int]
 
 
 def knapsack_binary_rec(weight: int, items: ItemList) -> int:
-    return _knapsack_binary_wh(weight, items, len(items), set(), {})
+    picked: set[int] = set()
+    cache: ItemCache = {}
 
+    def helper(rem_weight: int, n: int) -> int:
+        result = 0
+        if n == 0 or rem_weight == 0:
+            return 0
+        if (n, rem_weight) in cache:
+            return cache[(n, rem_weight)]
+        for ix, _val in enumerate(items):
+            if ix in picked:
+                continue
+            iw, iv = items[ix]
+            if iw <= rem_weight:
+                picked.add(ix)
+                used = iv + helper(rem_weight - iw, n - 1)
+                not_used = helper(rem_weight, n - 1)
+                result = max(result, used, not_used)
+                picked.remove(ix)
+            else:
+                not_used = helper(rem_weight, n - 1)
+                result = max(result, not_used)
+        cache[(n, rem_weight)] = result
+        return result
 
-def _knapsack_binary_wh(weight: int, items: ItemList, n: int, picked: set[int], cache: ItemCache) -> int:
-    result = 0
-    if n == 0 or weight == 0:
-        return 0
-    if (n, weight) in cache:
-        return cache[(n, weight)]
-    for ix, _val in enumerate(items):
-        if ix in picked:
-            continue
-        iw, iv = items[ix]
-        if iw <= weight:
-            picked.add(ix)
-            used = iv + _knapsack_binary_wh(weight - iw, items, n - 1, picked, cache)
-            not_used = _knapsack_binary_wh(weight, items, n - 1, picked, cache)
-            result = max(result, used, not_used)
-            picked.remove(ix)
-        else:
-            not_used = _knapsack_binary_wh(weight, items, n - 1, picked, cache)
-            result = max(result, not_used)
-    cache[(n, weight)] = result
-    return result
+    return helper(weight, len(items))
 
 
 # https://www.geeksforgeeks.org/0-1-knapsack-problem-dp-10/

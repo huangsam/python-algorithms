@@ -5,18 +5,20 @@ IndexCache = dict[tuple[int, int, int], int]
 
 # https://www.geeksforgeeks.org/painters-partition-problem/
 def split_sum(arr: list[int], k: int) -> int:
-    return _split_sum_wh(arr, k, 0, len(arr), {})
+    right = len(arr)
+    cache: IndexCache = {}
 
-
-def _split_sum_wh(arr: list[int], k: int, left: int, right: int, cache: IndexCache) -> int:
-    if (k, left, right) in cache:
-        return cache[(k, left, right)]
-    if k == 1:
-        result = cache[(k, left, right)] = sum(arr[left:right])
+    def helper(rem_k: int, left: int) -> int:
+        if (rem_k, left, right) in cache:
+            return cache[(rem_k, left, right)]
+        if rem_k == 1:
+            result = cache[(rem_k, left, right)] = sum(arr[left:right])
+            return result
+        result = MAX_INT
+        for i in range(left + 1, right):
+            lval = cache[(rem_k, left, i)] = sum(arr[left:i])
+            rval = cache[(rem_k - 1, i, right)] = helper(rem_k - 1, i)
+            result = min(result, max(lval, rval))
         return result
-    result = MAX_INT
-    for i in range(left + 1, right):
-        lval = cache[(k, left, i)] = sum(arr[left:i])
-        rval = cache[(k - 1, i, right)] = _split_sum_wh(arr, k - 1, i, right, cache)
-        result = min(result, max(lval, rval))
-    return result
+
+    return helper(k, 0)

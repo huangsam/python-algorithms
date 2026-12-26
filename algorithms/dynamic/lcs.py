@@ -1,18 +1,17 @@
 def lcs_rec(astr: str, bstr: str) -> int:
-    return _lcs_wh(astr, len(astr) - 1, bstr, len(bstr) - 1)
+    def helper(aind: int, bind: int) -> int:
+        if aind < 0 or bind < 0:
+            return 0
 
+        if astr[aind] == bstr[bind]:
+            match = 1 + helper(aind - 1, bind - 1)
+            return match
 
-def _lcs_wh(astr: str, aind: int, bstr: str, bind: int) -> int:
-    if aind < 0 or bind < 0:
-        return 0
+        alcs = helper(aind - 1, bind)
+        blcs = helper(aind, bind - 1)
+        return max(alcs, blcs)
 
-    if astr[aind] == bstr[bind]:
-        match = 1 + _lcs_wh(astr, aind - 1, bstr, bind - 1)
-        return match
-
-    alcs = _lcs_wh(astr, aind - 1, bstr, bind)
-    blcs = _lcs_wh(astr, aind, bstr, bind - 1)
-    return max(alcs, blcs)
+    return helper(len(astr) - 1, len(bstr) - 1)
 
 
 # https://algorithms.tutorialhorizon.com//dynamic-programming-longest-common-subsequence/

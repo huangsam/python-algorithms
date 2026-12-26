@@ -1,31 +1,29 @@
 def zig_zag(content: str, k: int) -> list[list[str]]:
     """Driver function for zig-zag."""
     frame = [[" "] * len(content) for _ in range(k)]
-    _zig_zag_wh(content, frame, 0, 0, direction="down")
-    return frame
-
-
-def _zig_zag_wh(content: str, frame: list[list[str]], x: int, y: int, direction: str = "down") -> None:
-    """Helper function for zig zag."""
     xn, yn = len(frame[0]), len(frame)
 
-    # Frame fill is complete
-    if x >= xn - 1:
-        return
+    def fill(x: int, y: int, direction: str = "down") -> None:
+        # Frame fill is complete
+        if x >= xn - 1:
+            return
 
-    # Fill frame with letters
-    if direction == "down":
-        while x < xn and y < yn:
-            frame[y][x] = content[x]
-            x += 1
-            y += 1
-        _zig_zag_wh(content, frame, x - 1, y - 1, direction="up")
-    else:
-        while x < xn and y >= 0:
-            frame[y][x] = content[x]
-            x += 1
-            y -= 1
-        _zig_zag_wh(content, frame, x - 1, y + 1, direction="down")
+        # Fill frame with letters
+        if direction == "down":
+            while x < xn and y < yn:
+                frame[y][x] = content[x]
+                x += 1
+                y += 1
+            fill(x - 1, y - 1, direction="up")
+        else:
+            while x < xn and y >= 0:
+                frame[y][x] = content[x]
+                x += 1
+                y -= 1
+            fill(x - 1, y + 1, direction="down")
+
+    fill(0, 0, direction="down")
+    return frame
 
 
 def print_frame(frame: list[list[str]]) -> None:
