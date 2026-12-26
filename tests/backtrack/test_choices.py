@@ -3,8 +3,8 @@ from itertools import permutations as theperm
 
 import pytest
 
-from algorithms.string.choices import combinations as mycombo
-from algorithms.string.choices import permutations as myperm
+from algorithms.backtrack.choices import combinations as mycombo
+from algorithms.backtrack.choices import permutations as myperm
 
 
 @pytest.fixture(params=["abcde", "fairy", "dinner", "eevee"])
