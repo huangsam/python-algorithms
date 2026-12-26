@@ -2,12 +2,12 @@
 from algorithms.collections.tree import TreeNode
 
 
-def duplicate_subtree(root: TreeNode) -> bool:
+def duplicate_subtree(root: TreeNode | None) -> bool:
     _, _, answer = _duplicate_subtree_work(root)
     return answer
 
 
-def _duplicate_subtree_work(root: TreeNode | None) -> tuple[str, set, bool]:
+def _duplicate_subtree_work(root: TreeNode | None) -> tuple[str, set[str], bool]:
     if root is None:
         return "", set(), False
 

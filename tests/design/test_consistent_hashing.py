@@ -26,6 +26,7 @@ def test_consistent_hashing_redistribution():
     ch = ConsistentHashing(["A", "B"])
     key = "some_key"
     old_node = ch.get_node(key)
+    assert old_node is not None
 
     ch.add_node("C")
     # key might or might not move, but it shouldn't error
