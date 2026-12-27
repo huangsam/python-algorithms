@@ -11,7 +11,7 @@ def myers_diff(source: list | str, destination: list | str) -> list[tuple[str, A
         x, y = n, m
         script: list[tuple[str, Any]] = []
 
-        # Invariant: (x, y) sits on the d-edit path; trace[d - 1] holds the previous frontier.
+        # (x, y) sits on the d-edit path; trace[d - 1] holds the previous frontier.
         for d in range(len(trace) - 1, -1, -1):
             k = x - y
             prev_frontier = trace[d - 1] if d > 0 else {1: 0}
@@ -28,7 +28,7 @@ def myers_diff(source: list | str, destination: list | str) -> list[tuple[str, A
                 script.append(("keep", source[x - 1]))
                 x, y = x - 1, y - 1
 
-            # Invariant: after rewinding the snake, x > prev_x is a delete; otherwise an insert.
+            # After rewinding the snake, x > prev_x is a delete; otherwise an insert.
             if d > 0:
                 if x > prev_x:
                     script.append(("delete", source[x - 1]))
@@ -38,7 +38,7 @@ def myers_diff(source: list | str, destination: list | str) -> list[tuple[str, A
 
         return script[::-1]
 
-    # Invariant: frontier[k] is the furthest x reached on diagonal k = x - y using at most d edits.
+    # frontier[k] is the furthest x reached on diagonal k = x - y using at most d edits.
     for d in range(n + m + 1):
         v_copy = frontier.copy()
         for k in range(-d, d + 1, 2):

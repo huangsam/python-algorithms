@@ -41,7 +41,7 @@ class SnowflakeIDGenerator:
         if timestamp < self._last_timestamp:
             raise RuntimeError(f"Clock moved backwards by {self._last_timestamp - timestamp} ms")
 
-        # Invariant: timestamp >= _last_timestamp; sequence resets on a new ms or waits on wraparound.
+        # Timestamp >= _last_timestamp; sequence resets on a new ms or waits on wraparound.
         if timestamp == self._last_timestamp:
             self._sequence = (self._sequence + 1) & MAX_SEQUENCE
             if self._sequence == 0:
