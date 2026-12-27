@@ -1,6 +1,5 @@
-from collections import deque
+from collections import defaultdict
 from enum import Enum, auto
-from heapq import heappop, heappush
 
 
 class Direction(Enum):
@@ -11,80 +10,86 @@ class Direction(Enum):
 
 
 class Elevator:
-    """Elevator system processing requests in sweeps."""
+    """Elevator system using the LOOK sweep algorithm.
+
+    Unlike SCAN, which always travels to the building's top or bottom floor,
+    LOOK sweeps in the current direction only as far as the last pending
+    pickup or active dropoff, then reverses direction.
+
+    Pending pickups and active dropoffs are tracked separately so every
+    passenger is boarded before their destination is visited. At each floor,
+    passengers heading in the current direction board first; if no stops
+    remain ahead, the elevator reverses and boards waiting riders going the
+    opposite way.
+    """
 
     def __init__(self, current_level: int, requests: set[tuple[int, int]]) -> None:
         self.current_level = current_level
-        self.requests = deque(requests)  # Use deque for efficient queue operations
         self.direction = Direction.UP
+        self.pending: dict[int, list[int]] = defaultdict(list)
+        self.dropoffs: set[int] = set()
+        for src, dst in requests:
+            if src != dst:
+                self.pending[src].append(dst)
 
-    def move(self) -> None:
-        """Iteratively move the elevator, processing requests in sweeps."""
-        while self.requests:
-            print(f"== {self.direction.name} from level {self.current_level}")
-            bound = self._get_bound()
-            priority: list[tuple[int, int]] = []
-            visited_requests = set()
-            visited_levels = set()
+    def move(self) -> list[int]:
+        """Process all requests in directional sweeps and return visited levels."""
+        visited: list[int] = []
 
-            # Collect valid requests within bound
-            for req in list(self.requests):
-                if self._spans(bound, req) and self._valid(req):
-                    heappush(priority, (self._cost(req[0]), req[0]))
-                    heappush(priority, (self._cost(req[1]), req[1]))
-                    visited_requests.add(req)
+        while self.pending or self.dropoffs:
+            arrived = False
 
-            # Remove processed requests
-            self.requests = deque(req for req in self.requests if req not in visited_requests)
+            if self.current_level in self.dropoffs:
+                self.dropoffs.remove(self.current_level)
+                arrived = True
 
-            # Visit levels in order of cost
-            while priority:
-                _, level = heappop(priority)
-                if level not in visited_levels:
-                    self.current_level = level  # Update position incrementally
-                    visited_levels.add(level)
-                    print(f"Arrived at level: {level}")
+            if self._pickup(match_direction=True):
+                arrived = True
 
-            # If requests remain, switch direction
-            if self.requests:
+            ahead = self._stops_ahead()
+            if not ahead:
                 self.direction = self._opposite(self.direction)
+                if self._pickup(match_direction=False):
+                    arrived = True
+                ahead = self._stops_ahead()
 
-    def _get_bound(self) -> tuple[int, int]:
-        """Calculate boundary given remaining operations."""
-        if self.direction == Direction.UP:
-            max_level = self._get_max_level()
-            return self.current_level, max_level
+            if arrived:
+                visited.append(self.current_level)
+
+            if ahead:
+                self.current_level = min(ahead) if self.direction == Direction.UP else max(ahead)
+
+        return visited
+
+    def _pickup(self, match_direction: bool) -> bool:
+        """Board waiting passengers at the current level."""
+        if self.current_level not in self.pending:
+            return False
+
+        boarding: list[int] = []
+        remaining: list[int] = []
+        for dst in self.pending[self.current_level]:
+            going_up = dst > self.current_level
+            matches = (self.direction == Direction.UP) == going_up
+            if not match_direction or matches:
+                boarding.append(dst)
+            else:
+                remaining.append(dst)
+
+        if remaining:
+            self.pending[self.current_level] = remaining
         else:
-            min_level = self._get_min_level()
-            return min_level, self.current_level
+            del self.pending[self.current_level]
 
-    def _valid(self, req: tuple[int, int]) -> bool:
-        """Determine whether request is valid given direction."""
-        req_min, req_max = min(req), max(req)
+        self.dropoffs.update(boarding)
+        return bool(boarding)
+
+    def _stops_ahead(self) -> list[int]:
+        """Return candidate stop levels strictly ahead in the current direction."""
+        stops = self.dropoffs | self.pending.keys()
         if self.direction == Direction.UP:
-            # Process if we need to go up to reach any part of this request
-            return req_max >= self.current_level
-        else:
-            # Process if we need to go down to reach any part of this request
-            return req_min <= self.current_level
-
-    def _cost(self, target: int) -> int:
-        """Determine cost of moving to target."""
-        return abs(target - self.current_level)
-
-    def _get_max_level(self) -> int:
-        """Get maximum level for remaining requests."""
-        return max(v for req in self.requests for v in req)
-
-    def _get_min_level(self) -> int:
-        """Get minimum level for remaining requests."""
-        return min(v for req in self.requests for v in req)
-
-    def _spans(self, bound: tuple[int, int], req: tuple[int, int]) -> bool:
-        """Determine whether boundary spans request."""
-        bl, br = bound
-        rl, rr = req
-        return bl <= rl <= br and bl <= rr <= br
+            return [level for level in stops if level > self.current_level]
+        return [level for level in stops if level < self.current_level]
 
     def _opposite(self, direction: Direction) -> Direction:
         """Simple toggle for direction."""
@@ -94,7 +99,8 @@ class Elevator:
 def main() -> None:
     requests = {(4, 8), (7, 4), (6, 3), (8, 9), (1, 2)}
     elevator = Elevator(current_level=5, requests=requests)
-    elevator.move()
+    for level in elevator.move():
+        print(f"Arrived at level: {level}")
 
 
 if __name__ == "__main__":
