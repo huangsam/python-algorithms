@@ -1,35 +1,34 @@
 # https://www.geeksforgeeks.org/n-queen-problem-backtracking-3/
 def n_queens(board: list[list[int]]) -> bool:
     """Solves the N-Queens problem using backtracking."""
-
-    def is_safe(row: int, col: int) -> bool:
-        for i in range(len(board)):
-            if board[row][i] == 1:
-                return False
-
-        # Check upper diagonal
-        for i, j in zip(range(row, -1, -1), range(col, -1, -1), strict=False):
-            if board[i][j] == 1:
-                return False
-
-        # Check lower diagonal
-        for i, j in zip(range(row, len(board), 1), range(col, -1, -1), strict=False):
-            if board[i][j] == 1:
-                return False
-
-        return True
+    n = len(board)
+    rows: set[int] = set()
+    diag1: set[int] = set()  # row - col
+    diag2: set[int] = set()  # row + col
 
     def backtrack(col: int) -> bool:
-        if col >= len(board):
+        if col >= n:
             return True
 
-        # Try all rows in current column
-        for row in range(len(board)):
-            if is_safe(row, col):
-                board[row][col] = 1
-                if backtrack(col + 1):
-                    return True
-                board[row][col] = 0
+        for row in range(n):
+            d1 = row - col
+            d2 = row + col
+            if row in rows or d1 in diag1 or d2 in diag2:
+                continue
+
+            board[row][col] = 1
+            rows.add(row)
+            diag1.add(d1)
+            diag2.add(d2)
+
+            if backtrack(col + 1):
+                return True
+
+            board[row][col] = 0
+            rows.remove(row)
+            diag1.remove(d1)
+            diag2.remove(d2)
+
         return False
 
     return backtrack(0)
