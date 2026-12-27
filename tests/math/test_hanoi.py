@@ -1,6 +1,6 @@
 import pytest
 
-from algorithms.math.hanoi import Move, hanoi3, hanoi4, hanoi_k
+from algorithms.math.hanoi import Move, hanoi_3, hanoi_4, hanoi_k
 
 
 def _simulate_hanoi(n: int, peg_names: list[str], src: str, dst: str, moves: list[Move]) -> None:
@@ -21,16 +21,16 @@ def _simulate_hanoi(n: int, peg_names: list[str], src: str, dst: str, moves: lis
 
 @pytest.mark.math
 @pytest.mark.parametrize("n", range(0, 7))
-def test_hanoi3(n: int) -> None:
-    moves = hanoi3(n)
+def test_hanoi_3(n: int) -> None:
+    moves = hanoi_3(n)
     assert len(moves) == 2**n - 1
     _simulate_hanoi(n, ["A", "B", "C"], "A", "C", moves)
 
 
 @pytest.mark.math
 @pytest.mark.parametrize("n", range(0, 7))
-def test_hanoi4(n: int) -> None:
-    moves = hanoi4(n)
+def test_hanoi_4(n: int) -> None:
+    moves = hanoi_4(n)
     _simulate_hanoi(n, ["A", "B", "C", "D"], "A", "D", moves)
 
 
@@ -44,7 +44,7 @@ def test_hanoi_k(k: int, n: int) -> None:
     if k == 3:
         assert len(moves) == 2**n - 1
     elif k == 4:
-        assert len(moves) <= len(hanoi4(n))
+        assert len(moves) <= len(hanoi_4(n))
 
 
 @pytest.mark.math

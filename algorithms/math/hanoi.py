@@ -2,12 +2,13 @@ Move = tuple[int, str, str]
 
 
 # https://www.geeksforgeeks.org/c-program-for-tower-of-hanoi/
-def hanoi3(n: int, src: str = "A", dst: str = "C", piv: str = "B") -> list[Move]:
+def hanoi_3(n: int, src: str = "A", dst: str = "C", piv: str = "B") -> list[Move]:
     moves: list[Move] = []
 
     def solve(k: int, s: str, d: str, p: str) -> None:
         if k == 0:
             return
+        # Invariant: top k - 1 disks sit on p, freeing disk k to move s -> d.
         solve(k - 1, s, p, d)
         moves.append((k, s, d))
         solve(k - 1, p, d, s)
@@ -17,7 +18,7 @@ def hanoi3(n: int, src: str = "A", dst: str = "C", piv: str = "B") -> list[Move]
 
 
 # https://www.geeksforgeeks.org/recursive-tower-hanoi-using-4-pegs-rods/
-def hanoi4(n: int, src: str = "A", dst: str = "D", piv1: str = "B", piv2: str = "C") -> list[Move]:
+def hanoi_4(n: int, src: str = "A", dst: str = "D", piv1: str = "B", piv2: str = "C") -> list[Move]:
     moves: list[Move] = []
 
     def solve(k: int, s: str, d: str, p1: str, p2: str) -> None:
@@ -26,6 +27,7 @@ def hanoi4(n: int, src: str = "A", dst: str = "D", piv1: str = "B", piv2: str = 
         if k == 1:
             moves.append((1, s, d))
             return
+        # Invariant: top k - 2 disks sit on p1, so k - 1 and k can move via p2 -> d.
         solve(k - 2, s, p1, d, p2)
         moves.append((k - 1, s, p2))
         moves.append((k, s, d))
@@ -72,6 +74,7 @@ def hanoi_k(n: int, pegs: list[str]) -> list[Move]:
     moves: list[Move] = []
 
     def solve(disks: list[int], src: str, dst: str, aux: list[str]) -> None:
+        # Invariant: disks is ordered smallest -> largest so disks[:m] are the top m disks.
         count = len(disks)
         if count == 0:
             return
@@ -86,6 +89,7 @@ def hanoi_k(n: int, pegs: list[str]) -> list[Move]:
         pivot = aux[0]
         rest_aux = aux[1:]
 
+        # Invariant: pivot holds smaller top disks, so bottom uses the remaining k - 1 pegs.
         solve(top, src, pivot, [dst, *rest_aux])
         solve(bottom, src, dst, rest_aux)
         solve(top, pivot, dst, [src, *rest_aux])
