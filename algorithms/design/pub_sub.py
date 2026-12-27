@@ -87,7 +87,7 @@ class PubSubBroker:
         index: int,
         matched: dict[int, Subscriber],
     ) -> None:
-        # A '#' child matches zero or more remaining segments.
+        # Invariant: '#' at node spans zero or more segments, so next_index covers index..len(segments).
         multi_wildcard = node.children.get("#")
         if multi_wildcard is not None:
             for next_index in range(index, len(segments) + 1):

@@ -71,6 +71,7 @@ class TaskScheduler:
         now = self._clock()
         executed = 0
 
+        # Invariant: a heap entry is runnable iff task_id is not in _cancelled (lazy deletion).
         while self._heap:
             self._discard_cancelled_top()
             if not self._heap or self._heap[0].run_at > now:

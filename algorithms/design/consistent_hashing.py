@@ -33,6 +33,7 @@ class ConsistentHashing:
         if not self.ring:
             return None
         item_hash = self._hash(key)
+        # Invariant: ring stays sorted; hashes past the last entry wrap to index 0.
         ring_index = bisect.bisect_left(self.ring, item_hash)
         if ring_index == len(self.ring):
             ring_index = 0

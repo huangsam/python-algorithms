@@ -36,6 +36,7 @@ class Elevator:
         """Process all requests in directional sweeps and return visited levels."""
         visited: list[int] = []
 
+        # Invariant: pending and dropoffs stay disjoint by phase so dropoffs are visited only after boarding.
         while self.pending or self.dropoffs:
             arrived = False
 
