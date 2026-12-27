@@ -1,6 +1,6 @@
 import pytest
 
-from algorithms.math.hanoi import Move, hanoi3, hanoi4
+from algorithms.math.hanoi import Move, hanoi3, hanoi4, hanoi_k
 
 
 def _simulate_hanoi(n: int, peg_names: list[str], src: str, dst: str, moves: list[Move]) -> None:
@@ -32,3 +32,22 @@ def test_hanoi3(n: int) -> None:
 def test_hanoi4(n: int) -> None:
     moves = hanoi4(n)
     _simulate_hanoi(n, ["A", "B", "C", "D"], "A", "D", moves)
+
+
+@pytest.mark.math
+@pytest.mark.parametrize("k", [3, 4, 5, 6])
+@pytest.mark.parametrize("n", range(0, 7))
+def test_hanoi_k(k: int, n: int) -> None:
+    pegs = [chr(ord("A") + i) for i in range(k)]
+    moves = hanoi_k(n, pegs)
+    _simulate_hanoi(n, pegs, pegs[0], pegs[-1], moves)
+    if k == 3:
+        assert len(moves) == 2**n - 1
+    elif k == 4:
+        assert len(moves) <= len(hanoi4(n))
+
+
+@pytest.mark.math
+def test_hanoi_k_requires_three_pegs() -> None:
+    with pytest.raises(ValueError, match="at least 3 pegs"):
+        hanoi_k(3, ["A", "B"])
